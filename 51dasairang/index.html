@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>51大赛_全国技能竞赛平台_51大赛赛程报名与榜单</title>
+<meta name="description" content="51大赛是聚焦技能与创意竞赛的综合赛事平台，提供赛事资讯、赛程报名、评委点评、作品榜单与参赛攻略，助力选手与团队高效备赛。">
+<meta name="keywords" content="51大赛,技能竞赛,创意竞赛,赛事报名,赛程安排,比赛榜单">
+<meta name="author" content="51大赛">
+<meta name="renderer" content="webkit">
+<link rel="canonical" href="https://www.51dasa.com/">
+<style>
+:root{
+  --brand:#1f6f8b;
+  --brand-dark:#14506a;
+  --brand-light:#e6f3f7;
+  --accent:#f2a541;
+  --accent-dark:#c9821f;
+  --ink:#132a35;
+  --muted:#5b7280;
+  --line:#d7e4ea;
+  --bg:#f6fafc;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(19,42,53,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{
+  outline:3px solid var(--accent);
+  outline-offset:2px;
+}
+h1,h2,h3,h4{line-height:1.35;margin:0 0 .6em}
+p{margin:0 0 1em}
+.container{
+  width:min(1180px,92vw);
+  margin-inline:auto;
+}
+/* 顶部导航 */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;min-height:64px;
+}
+.logo{
+  font-size:1.35rem;font-weight:800;letter-spacing:.5px;
+  color:var(--brand-dark);display:flex;align-items:center;gap:.45rem;
+  text-decoration:none;
+}
+.logo:hover{text-decoration:none;color:var(--brand)}
+.logo-mark{
+  width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  color:#fff;display:grid;place-items:center;font-size:.95rem;font-weight:800;
+}
+.nav-toggle{
+  display:none;background:var(--card);border:1px solid var(--line);
+  border-radius:10px;padding:.45rem .7rem;font-size:1.05rem;cursor:pointer;color:var(--ink);
+}
+.main-nav ul{
+  display:flex;gap:1.2rem;list-style:none;margin:0;padding:0;
+}
+.main-nav a{
+  color:var(--ink);font-weight:600;font-size:.95rem;
+  padding:.35rem .1rem;border-bottom:2px solid transparent;
+  transition:color .25s,border-color .25s;
+}
+.main-nav a:hover{color:var(--brand);border-color:var(--accent);text-decoration:none}
+/* Hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(120deg,#12495f 0%,#1f6f8b 55%,#2f8fa8 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 78% 18%,rgba(242,165,65,.35),transparent 46%);
+  pointer-events:none;
+}
+.hero-inner{
+  position:relative;z-index:1;padding:4.6rem 0 4rem;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center;
+}
+.eyebrow{
+  display:inline-block;background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.35);
+  padding:.25rem .8rem;border-radius:999px;font-size:.82rem;letter-spacing:1px;
+  margin-bottom:1rem;
+}
+.hero h1{font-size:clamp(1.9rem,4.2vw,3rem);margin-bottom:.8rem}
+.hero p.lead{font-size:1.06rem;color:#e2f1f6;max-width:34rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.72rem 1.4rem;border-radius:999px;
+  font-weight:700;font-size:.95rem;cursor:pointer;border:2px solid transparent;
+  transition:transform .2s,box-shadow .2s,background .2s,color .2s;
+}
+.btn-primary{background:var(--accent);color:#2a1a03}
+.btn-primary:hover{background:#ffb95c;text-decoration:none;transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.btn-ghost:hover{background:rgba(255,255,255,.15);text-decoration:none}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+  padding:1.2rem;border-radius:var(--radius);
+}
+.stat{text-align:center}
+.stat .num{font-size:1.7rem;font-weight:800;color:var(--accent)}
+.stat .lab{font-size:.84rem;color:#dbedf3}
+/* 通用 section */
+section{padding:3.4rem 0}
+.sec-title{font-size:clamp(1.5rem,2.6vw,2rem);margin-bottom:.3em}
+.sec-desc{color:var(--muted);max-width:52rem;margin-bottom:1.8rem}
+/* 赛事类型 */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden;
+  transition:transform .28s ease,box-shadow .28s ease,border-color .28s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 38px rgba(19,42,53,.14);border-color:#bfd9e3}
+.card-media{position:relative;aspect-ratio:16/9;background:var(--brand-light);overflow:hidden}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.card:hover .card-media img{transform:scale(1.06)}
+.card-tag{
+  position:absolute;left:.8rem;top:.8rem;background:rgba(19,42,53,.78);
+  color:#fff;font-size:.76rem;padding:.18rem .6rem;border-radius:999px;
+}
+.card-body{padding:1.15rem 1.2rem 1.3rem}
+.card-body h3{font-size:1.1rem;margin-bottom:.4rem}
+.card-body p{color:var(--muted);font-size:.92rem;margin-bottom:.8rem}
+.meta{font-size:.82rem;color:var(--brand-dark);font-weight:600}
+/* 筛选+搜索 */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1rem;margin-bottom:1.6rem;
+}
+.search-wrap{position:relative;flex:1 1 240px}
+.search-wrap input{
+  width:100%;padding:.65rem .8rem .65rem 2.2rem;
+  border:1px solid var(--line);border-radius:10px;font-size:.95rem;
+  color:var(--ink);background:#fbfdfe;
+}
+.search-wrap::before{
+  content:"🔍";position:absolute;left:.7rem;top:50%;transform:translateY(-50%);
+  font-size:.9rem;opacity:.7;
+}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  border:1px solid var(--line);background:#fbfdfe;color:var(--ink);
+  padding:.42rem 1rem;border-radius:999px;font-size:.86rem;cursor:pointer;
+  transition:all .22s;font-weight:600;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.empty-tip{display:none;text-align:center;color:var(--muted);padding:2rem 0}
+/* 赛事卡片列表 */
+.event-card{display:flex;flex-direction:column}
+.card-footer{
+  display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  margin-top:auto;padding-top:.8rem;border-top:1px dashed var(--line);
+}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:.3rem;
+  background:#f2f8fb;border:1px solid var(--line);border-radius:999px;
+  padding:.32rem .78rem;font-size:.83rem;cursor:pointer;color:var(--ink);
+  transition:all .22s;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand)}
+.icon-btn.liked{background:#fdecec;border-color:#e88;color:#b3261e}
+.icon-btn.saved{background:#fff5e2;border-color:var(--accent-dark);color:var(--accent-dark)}
+/* 榜单 */
+.ranking{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:start;
+}
+.rank-list{list-style:none;margin:0;padding:0;counter-reset:rank}
+.rank-list li{
+  display:flex;align-items:center;gap:1rem;background:var(--card);
+  border:1px solid var(--line);border-radius:12px;padding:.9rem 1.1rem;margin-bottom:.7rem;
+  transition:transform .22s,box-shadow .22s;
+}
+.rank-list li:hover{transform:translateX(4px);box-shadow:var(--shadow)}
+.rank-no{
+  width:34px;height:34px;border-radius:9px;display:grid;place-items:center;
+  font-weight:800;background:var(--brand-light);color:var(--brand-dark);flex:none;
+}
+.rank-list li:nth-child(1) .rank-no{background:#fde9c8;color:#8a5a05}
+.rank-list li:nth-child(2) .rank-no{background:#e3e8ec;color:#42525c}
+.rank-list li:nth-child(3) .rank-no{background:#f6ded0;color:#8a4a20}
+.rank-info{flex:1;min-width:0}
+.rank-info strong{display:block;font-size:.98rem}
+.rank-info span{font-size:.82rem;color:var(--muted)}
+.rank-score{font-weight:800;color:var(--brand-dark)}
+/* 评委点评 */
+.review-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.review{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;box-shadow:var(--shadow);
+}
+.review-head{display:flex;align-items:center;gap:.8rem;margin-bottom:.7rem}
+.avatar{
+  width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none;
+  border:2px solid var(--brand-light);
+}
+.review-head strong{display:block}
+.review-head span{font-size:.82rem;color:var(--muted)}
+.review p{font-size:.93rem;color:#254150;margin-bottom:0}
+/* FAQ */
+.faq-item{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  margin-bottom:.7rem;overflow:hidden;
+}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;cursor:pointer;
+  padding:1rem 1.1rem;font-size:.98rem;font-weight:700;color:var(--ink);
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q .plus{color:var(--brand);transition:transform .25s;flex:none;font-size:1.1rem}
+.faq-item.open .faq-q .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .32s ease;padding:0 1.1rem}
+.faq-item.open .faq-a{max-height:320px;padding-bottom:1rem}
+.faq-a p{font-size:.92rem;color:var(--muted);margin:0}
+/* 行动区 */
+.cta-band{
+  background:linear-gradient(120deg,#14506a,#1f6f8b);
+  color:#fff;border-radius:18px;padding:2.6rem;margin:1rem 0 0;
+  display:grid;grid-template-columns:1.4fr .6fr;gap:1.6rem;align-items:center;
+}
+.cta-band h2{color:#fff;font-size:clamp(1.35rem,2.4vw,1.8rem)}
+.cta-band p{color:#d8eef5;margin-bottom:0}
+/* 页脚 */
+.site-footer{background:#103a4a;color:#c9e2ea;padding:2.8rem 0 1.4rem;margin-top:2rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.8rem}
+.site-footer ul{list-style:none;margin:0;padding:0}
+.site-footer li{margin-bottom:.45rem;font-size:.9rem}
+.site-footer a{color:#c9e2ea}
+.site-footer a:hover{color:var(--accent)}
+.copyright{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1rem;
+  text-align:center;font-size:.84rem;color:#9dc0cc;
+}
+/* 悬浮组件 */
+.totop{
+  position:fixed;right:1.1rem;bottom:1.4rem;z-index:60;
+  width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.1rem;
+  box-shadow:0 8px 20px rgba(19,42,53,.28);
+  opacity:0;visibility:hidden;transform:translateY(10px);
+  transition:all .3s;
+}
+.totop.show{opacity:1;visibility:visible;transform:translateY(0)}
+.totop:hover{background:var(--brand-dark)}
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);
+  background:rgba(19,42,53,.92);color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.9rem;z-index:80;opacity:0;visibility:hidden;transition:all .3s;
+  box-shadow:0 10px 24px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:1.8rem}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .ranking{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .main-nav{
+    position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    max-height:0;overflow:hidden;transition:max-height .32s ease;
+  }
+  .main-nav.open{max-height:420px}
+  .main-nav ul{flex-direction:column;gap:0;padding:.4rem 0}
+  .main-nav a{display:block;padding:.85rem 5vw;border-bottom:1px solid var(--line);border-radius:0}
+  .hero-inner{padding:3rem 0 2.6rem}
+  .grid-3{grid-template-columns:1fr}
+  .review-grid{grid-template-columns:1fr}
+  .cta-band{grid-template-columns:1fr;padding:1.8rem;text-align:left}
+  .footer-grid{grid-template-columns:1fr;gap:1.4rem}
+  section{padding:2.4rem 0}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"51大赛",
+  "url":"https://www.51dasa.com/",
+  "description":"51大赛是聚焦技能与创意竞赛的综合赛事平台，提供赛事资讯、赛程报名、评委点评、作品榜单与参赛攻略。",
+  "sameAs":["https://www.51dasa.com/events","https://www.51dasa.com/rank"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"51大赛",
+  "url":"https://www.51dasa.com/",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.51dasa.com/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="51大赛 首页">
+      <span class="logo-mark">51</span>51大赛
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开或收起导航">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top">首页</a></li>
+        <li><a href="#events">赛事中心</a></li>
+        <li><a href="#ranking">榜单</a></li>
+        <li><a href="#reviews">评委点评</a></li>
+        <li><a href="#faq">参赛问答</a></li>
+        <li><a href="#join">报名入口</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-inner">
+      <div>
+        <span class="eyebrow">2026 赛季 · 全国招募中</span>
+        <h1 id="heroTitle">51大赛，让每一次备赛都有清晰路径</h1>
+        <p class="lead">51大赛聚合技能竞赛、创意设计与工程实践三类赛项，覆盖赛程安排、线上报名、评委点评与作品榜单。无论你是初次参赛的学生，还是带队冲刺的教练，都能在这里找到可靠的赛讯与备赛方法。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#join">立即报名参赛</a>
+          <a class="btn btn-ghost" href="#events">查看本赛季赛事</a>
+        </div>
+      </div>
+      <div class="hero-stats" aria-label="51大赛平台数据">
+        <div class="stat"><div class="num">128</div><div class="lab">在招赛项</div></div>
+        <div class="stat"><div class="num">3.6万</div><div class="lab">累计参赛者</div></div>
+        <div class="stat"><div class="num">640+</div><div class="lab">评委与导师</div></div>
+        <div class="stat"><div class="num">92%</div><div class="lab">赛后满意度</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 赛事中心 -->
+  <section id="events" aria-labelledby="eventsTitle">
+    <div class="container">
+      <h2 class="sec-title" id="eventsTitle">51大赛赛事中心</h2>
+      <p class="sec-desc">本页收录当前正在报名与即将开赛的重点项目。你可以按赛项类别筛选，也可以用关键词直接搜索赛事名称与赛区，筛选结果会即时更新。</p>
+
+      <div class="filter-bar">
+        <div class="search-wrap">
+          <input type="search" id="eventSearch" placeholder="搜索赛事名称或赛区，例如：工业机器人" aria-label="搜索赛事">
+        </div>
+        <div class="chips" role="group" aria-label="赛事类别筛选">
+          <button class="chip active" data-cat="all">全部</button>
+          <button class="chip" data-cat="skill">技能实操</button>
+          <button class="chip" data-cat="design">创意设计</button>
+          <button class="chip" data-cat="engineer">工程实践</button>
+        </div>
+      </div>
+
+      <div class="grid-3" id="eventGrid">
+        <article class="card event-card" data-cat="skill" data-keywords="工业机器人 技能 实操 华东赛区">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=70" alt="选手在车间调试工业机器人完成实操赛项" loading="lazy" width="800" height="450">
+            <span class="card-tag">技能实操</span>
+          </div>
+          <div class="card-body">
+            <h3>工业机器人应用操作赛</h3>
+            <p>面向中高职与应用型本科，考核机器人编程、轨迹控制与故障排查，赛题以真实产线改造场景为蓝本。</p>
+            <div class="meta">华东赛区 · 报名截止 2026-12-20</div>
+            <div class="card-footer">
+              <button class="icon-btn like-btn" data-base="126"><span class="ico">♥</span><span class="cnt">126</span></button>
+              <button class="icon-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card event-card" data-cat="design" data-keywords="城市 公共空间 设计 创意 文创">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=70" alt="设计团队围坐讨论城市公共空间创意方案" loading="lazy" width="800" height="450">
+            <span class="card-tag">创意设计</span>
+          </div>
+          <div class="card-body">
+            <h3>城市公共空间创意赛</h3>
+            <p>团队需在 72 小时内完成一处街区更新提案，评审关注可达性、公共性与可持续材料的实际使用。</p>
+            <div class="meta">全国线上初赛 · 报名截止 2026-12-08</div>
+            <div class="card-footer">
+              <button class="icon-btn like-btn" data-base="98"><span class="ico">♥</span><span class="cnt">98</span></button>
+              <button class="icon-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card event-card" data-cat="engineer" data-keywords="新能源 工程 光伏 储能 实践">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=70" alt="新能源工程赛项现场展示的光伏与储能设备" loading="lazy" width="800" height="450">
+            <span class="card-tag">工程实践</span>
+          </div>
+          <div class="card-body">
+            <h3>新能源系统集成挑战</h3>
+            <p>围绕光伏、储能与并网控制展开，要求完成方案设计、现场接线与数据记录全流程考核。</p>
+            <div class="meta">华北赛区 · 报名截止 2026-12-28</div>
+            <div class="card-footer">
+              <button class="icon-btn like-btn" data-base="143"><span class="ico">♥</span><span class="cnt">143</span></button>
+              <button class="icon-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card event-card" data-cat="skill" data-keywords="数控 加工 制造 技能 华南赛区">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=800&q=70" alt="操作员在数控机床前核对加工精度" loading="lazy" width="800" height="450">
+            <span class="card-tag">技能实操</span>
+          </div>
+          <div class="card-body">
+            <h3>精密加工数控赛</h3>
+            <p>以零件图纸为起点，考核工艺编排、程序编制与尺寸检测，容差控制是评分的关键环节。</p>
+            <div class="meta">华南赛区 · 报名截止 2027-01-10</div>
+            <div class="card-footer">
+              <button class="icon-btn like-btn" data-base="76"><span class="ico">♥</span><span class="cnt">76</span></button>
+              <button class="icon-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card event-card" data-cat="design" data-keywords="视觉 品牌 视觉识别 创意 设计 数字">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=800&q=70" alt="设计师在屏幕上调整品牌视觉识别系统配色" loading="lazy" width="800" height="450">
+            <span class="card-tag">创意设计</span>
+          </div>
+          <div class="card-body">
+            <h3>品牌视觉识别设计赛</h3>
+            <p>为指定公益项目建立完整视觉系统，涵盖标志、字体、色彩与延展物料，强调落地可行性。</p>
+            <div class="meta">线上评审 · 报名截止 2026-12-15</div>
+            <div class="card-footer">
+              <button class="icon-btn like-btn" data-base="112"><span class="ico">♥</span><span class="cnt">112</span></button>
+              <button class="icon-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card event-card" data-cat="engineer" data-keywords="物联网 传感 工程 智能硬件 实践">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=70" alt="工程师在实验台上调试物联网传感与电路模块" loading="lazy" width="800" height="450">
+            <span class="card-tag">工程实践</span>
+          </div>
+          <div class="card-body">
+            <h3>物联网终端开发赛</h3>
+            <p>从需求分析到样机交付，考察传感器选型、低功耗设计与云端数据联调的完整工程能力。</p>
+            <div class="meta">西南赛区 · 报名截止 2027-01-05</div>
+            <div class="card-footer">
+              <button class="icon-btn like-btn" data-base="88"><span class="ico">♥</span><span class="cnt">88</span></button>
+              <button class="icon-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">没有匹配到相关赛事，试试更换关键词或类别。</p>
+    </div>
+  </section>
+
+  <!-- 榜单 -->
+  <section id="ranking" aria-labelledby="rankTitle" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="container">
+      <h2 class="sec-title" id="rankTitle">51大赛赛季积分榜</h2>
+      <p class="sec-desc">积分综合现场考核、作品完成度与答辩表现，按赛季实时更新。榜单用于选手自查进度，同时也是组队与选赛的重要参考。</p>
+      <div class="ranking">
+        <ol class="rank-list">
+          <li>
+            <span class="rank-no">1</span>
+            <div class="rank-info"><strong>启明工坊（华北）</strong><span>工业机器人应用操作赛 · 三项赛项全部完赛</span></div>
+            <span class="rank-score">982</span>
+          </li>
+          <li>
+            <span class="rank-no">2</span>
+            <div class="rank-info"><strong>经纬设计组（华东）</strong><span>城市公共空间创意赛 · 两轮评审均获高分</span></div>
+            <span class="rank-score">957</span>
+          </li>
+          <li>
+            <span class="rank-no">3</span>
+            <div class="rank-info"><strong>蓝弧新能源队（华北）</strong><span>新能源系统集成挑战 · 并网测试零失误</span></div>
+            <span class="rank-score">948</span>
+          </li>
+          <li>
+            <span class="rank-no">4</span>
+            <div class="rank-info"><strong>南岭数控小组（华南）</strong><span>精密加工数控赛 · 尺寸精度表现突出</span></div>
+            <span class="rank-score">931</span>
+          </li>
+          <li>
+            <span class="rank-no">5</span>
+            <div class="rank-info"><strong>河络物联网队（西南）</strong><span>物联网终端开发赛 · 低功耗方案获加分</span></div>
+            <span class="rank-score">920</span>
+          </li>
+        </ol>
+        <div class="card" style="padding:1.4rem">
+          <h3 style="font-size:1.15rem">榜单背后的三条经验</h3>
+          <p style="font-size:.94rem;color:var(--muted)">从近三届数据看，排名靠前的队伍很少临时突击。他们通常在赛前六周就完成分工，把工作拆成可验证的小节点，并预留至少两次全流程演练。</p>
+          <p style="font-size:.94rem;color:var(--muted)">第二个共同点是文档习惯。评委在作品点评中反复提到，清晰的记录能让技术判断更容易被理解，尤其在时间紧张时，文档本身就是加分项。</p>
+          <p style="font-size:.94rem;color:var(--muted)">第三点是赛场外沟通。跨专业组队时，先统一术语再讨论方案，能显著减少返工。很多团队在第二次参赛后才发现，沟通成本往往比技术难度更影响成绩。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 评委点评 -->
+  <section id="reviews" aria-labelledby="reviewTitle">
+    <div class="container">
+      <h2 class="sec-title" id="reviewTitle">评委与导师点评</h2>
+      <p class="sec-desc">以下点评整理自本赛季公开评审场次，重点说明评分思路与常见失分点，帮助备赛者少走弯路。</p>
+      <div class="review-grid">
+        <article class="review">
+          <div class="review-head">
+            <img class="avatar" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=160&q=70" alt="技能赛项评委周德明在评审现场" loading="lazy" width="160" height="160">
+            <div><strong>周德明</strong><span>技能赛项评委 · 制造技术方向</span></div>
+          </div>
+          <p>技能类赛项最怕“看结果不看过程”。我们评分时会追问工艺选择的原因，如果选手能解释为什么选这道工序、为什么用这个参数，即使尺寸略有偏差，分数也不会低。</p>
+        </article>
+        <article class="review">
+          <div class="review-head">
+            <img class="avatar" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=160&q=70" alt="创意设计评委林素言在评审作品集" loading="lazy" width="160" height="160">
+            <div><strong>林素言</strong><span>创意设计评委 · 视觉传达方向</span></div>
+          </div>
+          <p>创意不等于堆效果。一个好提案要能回答“服务谁、解决什么问题、怎么落地”。那些愿意在渲染图旁附上材料说明和成本估算的作品，往往更打动评审。</p>
+        </article>
+        <article class="review">
+          <div class="review-head">
+            <img class="avatar" src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=160&q=70" alt="工程实践赛项导师赵予安在实验台旁点评" loading="lazy" width="160" height="160">
+            <div><strong>赵予安</strong><span>工程实践导师 · 新能源系统方向</span></div>
+          </div>
+          <p>系统集成考的是整体思维。很多队伍把单机做得很好，却忽略了联调环节的时间。建议在备赛计划里单独留出一天专做接线检查与并网测试，这一步省不掉。</p>
+        </article>
+        <article class="review">
+          <div class="review-head">
+            <img class="avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=70" alt="答辩环节主持人沈知微在赛场讲解规则" loading="lazy" width="160" height="160">
+            <div><strong>沈知微</strong><span>答辩评审 · 赛事规则组</span></div>
+          </div>
+          <p>答辩时间有限，先把结论说清楚，再展开细节。我们见过不少队伍在前两分钟还在介绍背景，结果核心技术点没讲完。把结论前置，是对评委时间的基本尊重。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 备赛指南 -->
+  <section aria-labelledby="guideTitle" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="container">
+      <h2 class="sec-title" id="guideTitle">备赛路线与常见误区</h2>
+      <p class="sec-desc">51大赛的赛程普遍呈现“公布赛题、集中备赛、现场考核、评审答辩”四个阶段。理解节奏，比一味延长练习时间更有效。</p>
+      <div class="grid-3">
+        <div class="card" style="padding:1.3rem">
+          <h3 style="font-size:1.08rem">赛前六周：定分工</h3>
+          <p style="font-size:.93rem;color:var(--muted);margin-bottom:0">先把赛项拆成设计、实现、文档、答辩四条线，每条线指定负责人和交付时间。此阶段不要急着做细节，重点是确认方向不跑偏。</p>
+        </div>
+        <div class="card" style="padding:1.3rem">
+          <h3 style="font-size:1.08rem">赛前三周：跑流程</h3>
+          <p style="font-size:.93rem;color:var(--muted);margin-bottom:0">至少完成两次掐表全流程演练，记录每个环节的耗时。多数团队的问题不在单个环节，而在环节之间的等待与返工。</p>
+        </div>
+        <div class="card" style="padding:1.3rem">
+          <h3 style="font-size:1.08rem">赛前一周：查细节</h3>
+          <p style="font-size:.93rem;color:var(--muted);margin-bottom:0">核对工具清单、材料备份和答辩设备。把注意事项写成检查表，逐项打勾，比凭记忆更稳妥。</p>
+        </div>
+      </div>
+      <h3 style="margin-top:2rem;font-size:1.15rem">三类高频失分点</h3>
+      <p>第一类是需求理解偏差。赛题中的限定条件常被忽略，例如材料限制、尺寸上限或提交格式，一旦违反会在初筛阶段就被扣分。第二类是文档缺失。现场作品不错，但没有过程记录，评委会认为难以复现。第三类是时间管理失衡，把大量精力放在美化呈现上，却压缩了核心功能调试的时间。</p>
+      <p>针对这些情况，51大赛建议每支队伍在报名后先做一次“赛题复述”：用自己的话把任务要求写下来，再对照原文逐条核对。这个动作只需要半小时，却能提前暴露大部分理解偏差。</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="container">
+      <h2 class="sec-title" id="faqTitle">51大赛参赛问答</h2>
+      <p class="sec-desc">以下是报名与参赛过程中被问得最多的问题，点击标题即可展开查看解答。</p>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">报名 51大赛 需要什么条件？<span class="plus">＋</span></button>
+          <div class="faq-a"><p>不同赛项的资格要求不同。技能实操类通常要求在校学生或具备相应职业资格，创意设计类对专业背景限制较少，工程实践类建议具备基础电气或编程能力。具体以每个赛项的报名须知为准，提交材料时请如实填写团队构成。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">可以同时报名多个赛项吗？<span class="plus">＋</span></button>
+          <div class="faq-a"><p>可以，但需注意赛程是否冲突。系统会在报名时自动提示时间重叠的赛项。建议同一赛季报名不超过两项，把精力集中在可完成的范围内，历届数据显示专注参赛的队伍完赛率更高。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">团队人数有上限吗？<span class="plus">＋</span></button>
+          <div class="faq-a"><p>多数赛项规定每队 2 至 5 人，并允许配备 1 名指导教师。创意设计类支持单人参赛。团队名单在报名截止前可调整，截止后原则上不再变更，请提前确认成员信息。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">作品提交后还能修改吗？<span class="plus">＋</span></button>
+          <div class="faq-a"><p>在赛项规定的截止时间之前，可多次上传覆盖，系统保留最后一次提交版本。截止后进入评审锁定状态，无法再修改。建议提前一天完成上传，避免临近截止时出现网络拥堵。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">53大赛期间可以更换赛区吗？<span class="plus">＋</span></button>
+          <div class="faq-a"><p>在同一赛项的开赛前 7 天，可提交赛区变更申请，由赛事运营确认名额后处理。若目标赛区已满员，将保留原赛区资格。跨省参赛需自行安排行程与住宿。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 报名 CTA -->
+  <section id="join" aria-labelledby="joinTitle">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2 id="joinTitle">加入 51大赛，把准备变成成绩</h2>
+          <p>填写队伍信息即可获得对应赛项的备赛资料包，包含评分细则、往届优秀作品要点与工具清单。报名后会有赛务对接人跟进，协助你确认赛程与材料要求。</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.7rem">
+          <a class="btn btn-primary" href="#events" style="justify-content:center">查看在招赛项</a>
+          <button class="btn btn-ghost" id="copyLinkBtn" type="button" style="justify-content:center">复制本页链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>51大赛</h3>
+        <p style="font-size:.9rem;max-width:26rem;color:#a9cdd8">51大赛是面向技能学习者的综合赛事平台，持续整理赛程、报名入口与评审要点，帮助每位参赛者稳定地获得成长。</p>
+      </div>
+      <div>
+        <h3>快捷入口</h3>
+        <ul>
+          <li><a href="#events">赛事中心</a></li>
+          <li><a href="#ranking">赛季榜单</a></li>
+          <li><a href="#reviews">评委点评</a></li>
+          <li><a href="#faq">参赛问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>赛事分类</h3>
+        <ul>
+          <li><a href="#events">技能实操赛项</a></li>
+          <li><a href="#events">创意设计赛项</a></li>
+          <li><a href="#events">工程实践赛项</a></li>
+          <li><a href="#join">赛项报名入口</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copyright">© 2026 51大赛 · 赛事资讯与报名服务平台 · 页面信息以官方赛程公告为准</p>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕' : '☰';
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰';
+    });
+  });
+
+  /* Toast */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 搜索 + 类别筛选 */
+  var searchInput = document.getElementById('eventSearch');
+  var chips = document.querySelectorAll('.chip');
+  var eventCards = document.querySelectorAll('#eventGrid .event-card');
+  var emptyTip = document.getElementById('emptyTip');
+  var activeCat = 'all';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    eventCards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var kws = (card.getAttribute('data-keywords') || '').toLowerCase();
+      var title = card.querySelector('h3').textContent.toLowerCase();
+      var okCat = (activeCat === 'all') || (cat === activeCat);
+      var okKw = !kw || kws.indexOf(kw) > -1 || title.indexOf(kw) > -1;
+      var show = okCat && okKw;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeCat = chip.getAttribute('data-cat');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var cntEl = btn.querySelector('.cnt');
+      var base = parseInt(btn.getAttribute('data-base'),10) || 0;
+      var liked = btn.classList.toggle('liked');
+      cntEl.textContent = liked ? (base + 1) : base;
+      showToast(liked ? '已点赞，感谢你的支持' : '已取消点赞');
+    });
+  });
+
+  /* 收藏切换 */
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏列表' : '已取消收藏');
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(other){
+        other.classList.remove('open');
+        other.querySelector('.faq-q').setAttribute('aria-expanded','false');
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        q.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById('copyLinkBtn');
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('本页链接已复制');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    }else{
+      showToast('当前环境不支持自动复制，请手动复制');
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
